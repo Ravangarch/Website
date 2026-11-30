@@ -35,6 +35,13 @@ try{
    });
    assert.deepEqual(result,{brands:['Cartier'],canAdd:false,canEdit:true,foreign:false,passportEdit:false});
    assert.equal(await page.locator('#add-information').count(),0);
+   assert.equal(await page.locator('#add-profile').count(),0);
+   assert.equal(await page.locator('#manage-profiles').count(),0);
+   assert.equal(await page.evaluate(async()=>{
+    const a=await import('/access.js'),p=a.resolveAccount('presentation');
+    if(p.canManage||a.canManageProfile(p,a.resolveAccount('cartier')))return false;
+    try{await a.saveProfile(p,{name:'Unauthorized',username:'unauthorized'});return false;}catch{return true;}
+   }),true);
    const ids=await page.locator('.card').evaluateAll(cards=>cards.map(card=>card.dataset.id));
    assert.ok(ids.length>0);
    if(expectedIds)assert.deepEqual(ids,expectedIds);
@@ -56,7 +63,8 @@ try{
    await page.locator('[name=tabs][value=archive]').check();
    await page.locator('[name=fields][value=photos]').uncheck();
    for(const box of await page.locator('[name=editFields]').all())await box.uncheck();
-   await page.locator('[name=canManage]').uncheck();
+   // Even an older stored management grant must not elevate presentation.
+   await page.locator('[name=canManage]').check();
    await page.locator('#profile-form [type=submit]').click();
    await page.locator('#profile-saved').filter({hasText:'Saved profile'}).waitFor();
    await page.locator('[data-close]').click();

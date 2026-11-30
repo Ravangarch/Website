@@ -50,7 +50,7 @@ Every visit begins at the login page. These are browser-only demonstration roles
 | Polène | polene | polene |
 | Dior | dior | dior |
 
-The built-in `presentation / presentation` account opens Cartier with the standard Cartier brand permissions and works in fresh browsers without creating a local profile. Deploy the updated site to make it available on other computers. Sign in as `cartier / cartier`, open **Profiles & access**, and choose **Edit access** for `presentation` to change its permissions or password, or disable it. Saved edits, uploads and profile/password changes remain browser-local.
+The built-in `presentation / presentation` account opens Cartier with Cartier brand access and no permission to create profiles or manage other users and works in fresh browsers without creating a local profile. Deploy the updated site to make it available on other computers. Sign in as `cartier / cartier`, open **Profiles & access**, and choose **Edit access** for `presentation` to change its permissions or password, or disable it. Saved edits, uploads and profile/password changes remain browser-local.
 
 Brand accounts see their own records with year navigation and an Athem × brand identity. Administrators see brand navigation with nested “Show all” and year options. Project tabs include the supplied Sotheby’s reuse case study, past collaborations, and interactive provisional concepts. The provisional designs reconstruct the supplied detachable steel frame and folded metal petals as illustrative, rotatable 3D studies. Each brand can explore both designs. The frame also offers a packed transport view. A recreated visual study based on the supplied boards accompanies the models; these are approximations rather than measured engineering models.
 
