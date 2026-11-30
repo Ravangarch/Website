@@ -64,7 +64,8 @@ try{
    await page.reload();
    await login('presentation','presentation');
    await page.locator('#logout').waitFor();
-   assert.equal(await page.locator('[data-tab]:visible').count(),1);
+   // Primary Cartier accounts retain the public Past projects gallery.
+   assert.deepEqual(await page.locator('[data-tab]:visible').evaluateAll(tabs=>tabs.map(tab=>tab.dataset.tab)),['archive','past']);
    assert.equal(await page.locator('#manage-profiles').count(),0);
    assert.deepEqual(await page.evaluate(async()=>{
     const a=await import('/access.js'),p=a.resolveAccount('presentation');
